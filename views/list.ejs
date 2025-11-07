@@ -9,18 +9,34 @@
         <% items.forEach(item=> { %>
             <form action="/delete" method="post">
                 <div class="task box">
-                    <input type="checkbox" onChange="this.form.submit()" name="checkBox" value="<%= item._id%> ">
+                    <input type="checkbox" onChange="this.form.submit()" name="checkBox" value="<%= item._id%>">
                     <p>
                         <%= item.name %>
                     </p>
                 </div>
-                <input type="hidden" name="listName" value="<%= heading %> ">
+                <input type="hidden" name="listName" value="<%= listName %>">
             </form>
             <% }); %>
 
-                <form class="task" action="/" method="post">
+                <form class="task" action="/" method="post" id="add-item-form">
                     <input type="text" placeholder="Enter Your Next Task!" name="nextItem" autocomplete="off">
-                    <button type="submit" name="button" value=<%=heading %>>+</button>
+                    <p id="error-message" style="color:red; font-size: 14px; display: none;">⚠️ Empty task!</p>
+                    <button type="submit" name="button" value=<%=listName %>>+</button>
                 </form>
+    
+    <script>
+        const form = document.getElementById("add-item-form");
+        const input = document.querySelector("input[name='nextItem']");
+        const error = document.getElementById("error-message");
+
+        form.addEventListener("submit", function (e) {
+            if (input.value.trim() === "") {
+            e.preventDefault();
+            error.style.display = "block";
+            setTimeout(() => error.style.display = "none", 2000);
+            }
+        });
+    </script>
+
 
                 <%- include("footer") %>

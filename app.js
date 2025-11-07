@@ -8,7 +8,7 @@ const app = express();
 const router = express.Router();
 app.use(express.static("public"));
 
-app.set("view-engine", "ejs");
+app.set("view engine", "ejs");
 
 app.use(bodyParser.urlencoded({ extended: true }));
 
@@ -39,6 +39,9 @@ const newListSchema = mongoose.Schema({
 });
 
 const List = new mongoose.model("List", newListSchema);
+const date = new Date();
+const options = { weekday: 'long', day: 'numeric', month: 'long' };
+const day = date.toLocaleDateString("en-US", options);
 
 app.get("/", function (req, res) {
     Item.find(function (err, items) {
@@ -51,7 +54,7 @@ app.get("/", function (req, res) {
                     }
                 })
             } else {
-                res.render("list.ejs", { heading: "Today", items: items });
+                res.render("list.ejs", { heading: day, items: items, listName: "Today" });
             }
         }
     })
@@ -70,7 +73,7 @@ app.get("/:userDefineList", function (req, res) {
                 list.save();
                 res.redirect("/" + newTitle)
             } else {
-                res.render("list.ejs", { heading: foundList.name, items: foundList.defaultList });
+                res.render("list.ejs", { heading: foundList.name, items: foundList.defaultList, listTitle: foundList.name, listName: foundList.name });
             }
         }
     })
